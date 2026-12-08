@@ -172,4 +172,19 @@ public class LinkedListDeque61BTest {
         assertThat(five).isEqualTo(5);
         assertThat(lld1.removeLast()).isEqualTo(null);
     }
+
+    @Test
+    public void iterableTest(){
+        LinkedListDeque61B<Integer> lld1=new LinkedListDeque61B<>();
+        lld1.addLast(1);
+        lld1.addLast(2);
+        lld1.addLast(3);
+        lld1.addLast(4);
+        lld1.addLast(5);
+        int expected=1;
+        for(int i:lld1){
+            assertThat(i).isEqualTo(expected);
+            expected++;
+        }
+    }
 }
