@@ -187,4 +187,38 @@ public class LinkedListDeque61BTest {
             expected++;
         }
     }
+
+    @Test
+    public void equalTest(){
+        LinkedListDeque61B<Integer> lld1=new LinkedListDeque61B<>();
+        LinkedListDeque61B<Integer> lld2=new LinkedListDeque61B<>();
+        lld1.addLast(1);
+        lld1.addLast(2);
+        lld1.addLast(3);
+        lld1.addLast(4);
+        lld1.addLast(5);
+        lld2.addLast(1);
+        lld2.addLast(2);
+        lld2.addLast(3);
+        lld2.addLast(4);
+        lld2.addLast(5);
+        assertThat(lld1.equals(lld2)).isTrue();
+        LinkedListDeque61B<Integer> lld3=new LinkedListDeque61B<>();
+        lld3.addLast(5);
+        lld3.addLast(1);
+        lld3.addLast(2);
+        lld3.addLast(3);
+        lld3.addLast(4);
+        assertThat(lld1.equals(lld3)).isFalse();
+        LinkedListDeque61B<Integer> lld4=new LinkedListDeque61B<>();
+        lld4.addLast(1);
+        lld4.addLast(2);
+        lld4.addLast(3);
+        lld4.addLast(4);
+        assertThat(lld1.equals(lld4)).isFalse();
+        LinkedListDeque61B<Integer> lld5=new LinkedListDeque61B<>();
+        assertThat(lld1.equals(lld5)).isFalse();
+        assertThat(lld1.equals(null)).isFalse();
+        assertThat(lld1.equals(1)).isFalse();
+    }
 }

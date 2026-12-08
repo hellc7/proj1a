@@ -140,4 +140,25 @@ public class LinkedListDeque61B<T> implements Deque61B<T>,Iterable<T>{
     public Iterator<T> iterator(){
         return new MyIterator();
     }
+
+    @Override
+    public boolean equals(Object other){
+        if(this==other)
+            return true;
+        if(other==null)
+            return false;
+        if(other.getClass()!=this.getClass())
+            return false;
+        LinkedListDeque61B o=(LinkedListDeque61B) other;
+        if(o.size()!=this.size())
+            return false;
+        Node i=o.sentinel.next,j=this.sentinel.next;
+        while(j!=this.sentinel){
+            if(i.item!=j.item)
+                return false;
+            i=i.next;
+            j=j.next;
+        }
+        return true;
+    }
 }
