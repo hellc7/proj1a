@@ -161,4 +161,12 @@ public class LinkedListDeque61B<T> implements Deque61B<T>,Iterable<T>{
         }
         return true;
     }
+
+    @Override
+    public String toString(){
+        List<String> ret=new ArrayList<>();
+        for(T x:this)
+            ret.add(x.toString());
+        return String.join(", ",ret);
+    }
 }

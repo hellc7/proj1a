@@ -221,4 +221,15 @@ public class LinkedListDeque61BTest {
         assertThat(lld1.equals(null)).isFalse();
         assertThat(lld1.equals(1)).isFalse();
     }
+
+    @Test
+    public void toStringTest(){
+        LinkedListDeque61B<Integer> lld1=new LinkedListDeque61B<>();
+        lld1.addLast(1);
+        lld1.addLast(2);
+        lld1.addLast(3);
+        lld1.addLast(-4);
+        lld1.addLast(5);
+        assertThat(lld1.toString()).isEqualTo("1, 2, 3, -4, 5");
+    }
 }
